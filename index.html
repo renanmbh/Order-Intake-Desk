@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Order intake desk</title>
+<meta name="claude:search" content="Email triage tool for a desk that matches buyers and sellers of private shares, with made-up data. AI reads each email into an order, code checks every value against the email's own words, and a person corrects and sends it. White page with a yellow header, an inbox list, the email with highlighted evidence and an order form beside it. Similar to an email-to-order or document extraction review queue.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar"><strong>Order intake desk</strong>
+      <nav aria-label="Views"><button id="nav-list" data-view="list">Inbox</button><button id="nav-paste" data-view="paste">Paste an email</button></nav></div>
+    <h1 id="headline">Loading the inbox</h1>
+    <p>AI reads each email. Code checks it against the email’s own words. A person sends it.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="list">
+    <div id="steps" role="group" aria-label="Show emails by step"></div>
+    <div class="cols"><div id="rows"></div><article id="detail" tabindex="-1"></article></div>
+  </section>
+
+  <form id="paste" hidden>
+    <h2>Paste an email</h2>
+    <p id="how"></p>
+    <label for="p-from">Who sent it</label><input id="p-from" autocomplete="off" maxlength="80">
+    <label for="p-text">Email</label><textarea id="p-text" rows="10" maxlength="6000"></textarea>
+    <p id="p-error" class="bad" role="alert"></p>
+    <button class="main" id="p-go">Read this email</button>
+  </form>
+</main>
+
+<footer class="wrap"><p id="score"></p>
+  <p>All people, funds, companies and emails are made up, and two reading mistakes were planted to show the checks. This page sends nothing. What you change stays in this browser.</p>
+  <button id="reset">Reset the sample</button></footer>
+
+<script src="rules.js"></script>
+<script src="reader.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
